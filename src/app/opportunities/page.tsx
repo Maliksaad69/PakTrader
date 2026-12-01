@@ -36,7 +36,7 @@ function OpportunitiesContent() {
 
   // Search form fields
   const [productQuery, setProductQuery] = useState(selectedProduct || "Cotton Towels");
-  const [hsCodeQuery, setHsCodeQuery] = useState("6302");
+  const [hsCodeQuery, setHsCodeQuery] = useState(() => searchParams.get("hs") ?? "6302");
   const [currentMarket, setCurrentMarket] = useState("United Kingdom");
   const [targetRegion, setTargetRegion] = useState("All");
   const [minMarketSize, setMinMarketSize] = useState<number>(0);
@@ -51,13 +51,20 @@ function OpportunitiesContent() {
 
   const [selectedMarketId, setSelectedMarketId] = useState<string>(() => {
     const found = markets.find((m) => m.country.toLowerCase() === initialCountry.toLowerCase());
-    return found?.id ?? markets[0].id;
+    if (searchParams.has("country") && found) return found.id;
+    const hs = searchParams.get("hs");
+    return (hs && markets.find((market) => market.hsCode.includes(hs))?.id) || found?.id || markets[0].id;
   });
 
   useEffect(() => {
+    const paramHs = searchParams.get("hs");
+    if (paramHs !== null) setHsCodeQuery(paramHs);
     const paramCountry = searchParams.get("country");
     if (paramCountry) {
       const found = markets.find((m) => m.country.toLowerCase() === paramCountry.toLowerCase());
+      if (found) setSelectedMarketId(found.id);
+    } else if (paramHs) {
+      const found = markets.find((market) => market.hsCode.includes(paramHs));
       if (found) setSelectedMarketId(found.id);
     }
   }, [searchParams, markets]);

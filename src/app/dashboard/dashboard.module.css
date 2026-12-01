@@ -1,0 +1,140 @@
+.dashboard {
+  --line: #d6e1d9;
+  --ink: #17372e;
+  --secondary: #456258;
+  width: min(100%, 92rem);
+  margin-inline: auto;
+  color: var(--ink);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.85rem 1.75rem;
+  margin-block: 0.2rem 1.35rem;
+}
+.dashboard .heading h1 { font-size: clamp(1.85rem, 3.2vw, 3rem); font-weight: 800; letter-spacing: -0.038em; }
+.heading p { margin-top: 0.3rem; color: var(--secondary); font-size: 0.875rem; }
+.heading p span:last-child { white-space: nowrap; }
+.product { display: grid; min-width: 0; max-width: 100%; gap: 0.32rem; }
+.product label { color: var(--secondary); font-size: 0.75rem; font-weight: 700; }
+.product select, .chart select {
+  min-height: 2.5rem;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: white;
+  padding: 0.42rem 0.65rem;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.intelligence {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #102e28;
+  color: #f4fbf3;
+}
+.recommendation, .chart { min-width: 0; padding: clamp(1rem, 2.85vw, 2rem); }
+.recommendation { align-self: center; }
+.recommendationMeta { display: flex; flex-wrap: wrap; gap: 0.32rem 0.8rem; align-items: center; color: #c1d9cb; font-size: 0.75rem; font-weight: 650; }
+.recommendationMeta span + span { border: 1px solid #57796a; border-radius: 0.3rem; padding: 0.05rem 0.32rem; font-weight: 500; }
+.recommendation h2 { margin-block: 0.5rem 0.4rem; font-size: clamp(1.85rem, 4.6vw, 4rem); font-weight: 790; line-height: 1.05; letter-spacing: -0.04em; }
+.recommendation p { max-width: 46ch; color: #d2e4d9; font-size: 0.875rem; line-height: 1.6; }
+.heroMetrics { display: flex; flex-wrap: wrap; gap: 0.7rem 1.9rem; margin-block: 1.25rem; }
+.heroMetrics dt { color: #c1d9cb; font-size: 0.72rem; }
+.heroMetrics dd { color: #d3f9a6; font-family: var(--font-mono), monospace; font-size: clamp(1.35rem, 2.8vw, 2.2rem); font-weight: 650; letter-spacing: -0.035em; }
+.heroMetrics small { margin-left: 0.12rem; color: #c1d9cb; font-size: 0.78rem; }
+.primary { display: inline-flex; min-height: 2.55rem; align-items: center; justify-content: space-between; gap: 0.55rem; border-radius: 0.55rem; background: #dbf6b9; padding: 0.5rem 0.72rem; color: #112e25; font-size: 0.8125rem; font-weight: 800; }
+.primary:hover { background: #ecffd9; }
+.recommendation p + .primary { margin-top: 1.2rem; }
+
+.chart { border-left: 1px solid #385a4d; background: #183a31; }
+.chartHeading, .chartControls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.chartHeading h2 { font-size: 1.12rem; font-weight: 750; }
+.chartHeading p { margin-top: 0.14rem; color: #cbded4; font-size: 0.75rem; }
+.chartControls { margin-top: 0.85rem; }
+.chart select { border-color: #66877a; background: #15362f; color: #f3fbf1; }
+.segment { display: inline-flex; min-width: 0; gap: 0.18rem; border: 1px solid #55776a; border-radius: 0.55rem; padding: 0.15rem; }
+.segment button { min-height: 2.12rem; border-radius: 0.4rem; padding-inline: 0.56rem; color: #dcece4; font-size: 0.75rem; cursor: pointer; }
+.segment button:hover { background: #315449; }
+.segment button[aria-pressed="true"] { background: #d6ebd9; color: #17372e; font-weight: 760; }
+.intelligence :is(a, button, select, summary):focus-visible { outline: 2px solid #dbf6b9; outline-offset: 3px; }
+.plot { min-width: 0; height: clamp(10.75rem, 17vw, 13rem); margin-top: 0.7rem; }
+.chartData { border-top: 1px solid #55776a; margin-top: 0.25rem; color: #e1eee6; font-size: 0.75rem; }
+.chartData summary { min-height: 2.35rem; padding-block: 0.55rem; cursor: pointer; }
+.chartData summary span { float: right; color: #cbded4; font-variant-numeric: tabular-nums; }
+.chartData table { width: 100%; text-align: left; }
+.chartData :is(td, th) { border-top: 1px solid #395850; padding: 0.36rem 0.1rem; }
+.chartData td { font-variant-numeric: tabular-nums; }
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 1rem 1.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #fcfefa;
+}
+.shortcuts a { display: flex; min-width: 0; min-height: 4.2rem; align-items: center; gap: 0.62rem; padding: 0.55rem clamp(0.5rem, 1.6vw, 1.25rem); }
+.shortcuts a + a { border-left: 1px solid var(--line); }
+.shortcuts a:hover { background: #eaf4e7; }
+.shortcuts span { flex: 1; color: var(--secondary); font-size: 0.72rem; }
+.shortcuts strong { display: block; color: var(--ink); font-size: 1.2rem; font-variant-numeric: tabular-nums; line-height: 1.18; }
+.shortcuts svg { flex: none; color: #147459; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.panel { min-width: 0; border: 1px solid var(--line); border-radius: 0.8rem; background: #fff; }
+.panelHeading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 0.75rem; padding: 1rem; }
+.panelHeading h2 { display: flex; align-items: center; gap: 0.45rem; color: var(--ink); font-size: 1.1rem; font-weight: 800; letter-spacing: -0.018em; }
+.panelHeading p { margin-top: 0.18rem; color: var(--secondary); font-size: 0.75rem; }
+.panelHeading a, .panelFooter a { color: #087563; font-size: 0.75rem; font-weight: 750; }
+.panelHeading a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 1.9rem; }
+.panelHeading a:hover, .panelFooter a:hover { text-decoration: underline; }
+
+.rankRow { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.4rem 5.2rem auto; align-items: center; gap: 0.65rem; min-height: 4.3rem; padding: 0.68rem 1rem; border-top: 1px solid var(--line); }
+.rankRow:hover { background: #edf5eb; }
+.rank { font-family: var(--font-mono), monospace; color: #536c62; font-size: 0.72rem; }
+.marketName { min-width: 0; }
+.marketName strong { display: block; font-size: 0.9rem; }
+.marketName small, .marketGrowth small { display: block; margin-top: 0.1rem; color: var(--secondary); font-size: 0.67rem; }
+.marketScore, .marketGrowth { font-variant-numeric: tabular-nums; font-size: 0.75rem; }
+.marketScore { color: var(--secondary); }
+.marketScore strong { color: var(--ink); font-size: 1rem; }
+.marketGrowth strong, .rankArrow { color: #0b7355; }
+.panelFooter, .empty { padding: 0.85rem 1rem; border-top: 1px solid var(--line); color: var(--secondary); font-size: 0.75rem; }
+
+.sidebar { display: grid; gap: 1rem; }
+.validation { margin: 0 1rem 0.45rem; padding: 0.75rem; border-radius: 0.5rem; background: #eef5ea; color: #38574b; font-size: 0.8rem; line-height: 1.55; }
+.validation strong { display: block; margin-bottom: 0.15rem; color: var(--ink); }
+.actions a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.55rem; min-height: 2.55rem; border-top: 1px solid var(--line); padding: 0.5rem 1rem; color: var(--ink); font-size: 0.8rem; font-weight: 680; }
+.actions a:hover, .signals a:hover { background: #edf5eb; }
+.actions a svg { color: #087563; }
+.signals a { display: block; border-top: 1px solid var(--line); padding: 0.68rem 1rem; }
+.signals span { color: #416258; font-size: 0.69rem; font-weight: 740; }
+.signals span[data-tone="amber"] { color: #855511; }
+.signals span[data-tone="red"] { color: #9a4030; }
+.signals strong { display: block; color: var(--ink); font-size: 0.78rem; font-weight: 650; }
+
+@media (max-width: 920px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 695px) {
+  .intelligence, .sidebar { grid-template-columns: minmax(0, 1fr); }
+  .chart { border-top: 1px solid #385a4d; border-left: 0; }
+  .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shortcuts a:nth-child(3) { border-left: 0; }
+  .shortcuts a:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 410px) {
+  .rankRow { grid-template-columns: auto minmax(0, 1fr) 2.8rem 3.25rem; gap: 0.4rem; padding-inline: 0.62rem; }
+  .rankArrow { display: none; }
+  .marketGrowth small { font-size: 0.62rem; }
+  .shortcuts a > svg:last-child { display: none; }
+}

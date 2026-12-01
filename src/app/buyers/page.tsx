@@ -33,7 +33,7 @@ function BuyersContent() {
   const { buyers, toggleSaveBuyer, addBuyerNote, markBuyerContacted, selectedProduct } = useApp();
 
   const [productFilter, setProductFilter] = useState(selectedProduct || "Cotton Towels");
-  const [hsFilter, setHsFilter] = useState("6302");
+  const [hsFilter, setHsFilter] = useState(() => searchParams.get("hs") ?? "6302");
   const [countryFilter, setCountryFilter] = useState(initialCountry);
   const [buyerTypeFilter, setBuyerTypeFilter] = useState("All");
   const [sizeFilter, setSizeFilter] = useState("All");
@@ -47,6 +47,8 @@ function BuyersContent() {
   useEffect(() => {
     const paramCountry = searchParams.get("country");
     if (paramCountry) setCountryFilter(paramCountry);
+    const paramHs = searchParams.get("hs");
+    if (paramHs !== null) setHsFilter(paramHs);
   }, [searchParams]);
 
   const filteredBuyers = useMemo(() => {

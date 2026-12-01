@@ -115,25 +115,25 @@ function OpportunitiesContent() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight text-[#17365D]">
+              <h1 className="text-2xl font-bold tracking-tight text-navy">
                 Market Opportunity Finder
               </h1>
               <IllustrativeTag />
             </div>
-            <p className="mt-1 text-sm text-[#667085]">
+            <p className="mt-1 text-sm text-muted">
               Find countries where demand, Pakistan fit, and market access align.
             </p>
           </div>
           <div className="flex items-center gap-2">
             <Link
               href="/compare"
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#17365D] hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-50"
             >
               Compare selected markets
             </Link>
             <Link
               href={`/buyers?country=${encodeURIComponent(activeMarket.country)}`}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#17365D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#102642]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
             >
               <Users className="h-3.5 w-3.5" />
               <span>Find buyers in {activeMarket.country}</span>
@@ -148,16 +148,16 @@ function OpportunitiesContent() {
         >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">Product name</label>
+              <label className="block text-xs font-semibold text-text">Product name</label>
               <input
                 type="text"
                 value={productQuery}
                 onChange={(e) => setProductQuery(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">
+              <label className="block text-xs font-semibold text-text">
                 <TradeTermTooltip term="HS Code" />
               </label>
               <input
@@ -165,26 +165,26 @@ function OpportunitiesContent() {
                 value={hsCodeQuery}
                 onChange={(e) => setHsCodeQuery(e.target.value)}
                 placeholder="e.g. 6302"
-                className="font-mono-tabular mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="font-mono-tabular mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">
+              <label className="block text-xs font-semibold text-text">
                 Current export market
               </label>
               <input
                 type="text"
                 value={currentMarket}
                 onChange={(e) => setCurrentMarket(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">Target region</label>
+              <label className="block text-xs font-semibold text-text">Target region</label>
               <select
                 value={targetRegion}
                 onChange={(e) => setTargetRegion(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               >
                 <option value="All">All regions</option>
                 <option value="Europe">Europe</option>
@@ -193,13 +193,13 @@ function OpportunitiesContent() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">
+              <label className="block text-xs font-semibold text-text">
                 Min market size ($M)
               </label>
               <select
                 value={minMarketSize}
                 onChange={(e) => setMinMarketSize(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               >
                 <option value={0}>Any market size</option>
                 <option value={150}>$150M+</option>
@@ -208,14 +208,14 @@ function OpportunitiesContent() {
               </select>
             </div>
             <div className="flex flex-col justify-between">
-              <label className="block text-xs font-semibold text-[#1F2937]">
+              <label className="block text-xs font-semibold text-text">
                 Preferred access
               </label>
               <div className="mt-1 flex gap-2">
                 <select
                   value={preferredAccess}
                   onChange={(e) => setPreferredAccess(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs focus:border-blue focus:outline-none"
                 >
                   <option value="All">Any</option>
                   <option value="Good">Good</option>
@@ -223,7 +223,7 @@ function OpportunitiesContent() {
                 </select>
                 <button
                   type="submit"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#17365D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#102642]"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
                 >
                   <Search className="h-3.5 w-3.5" />
                   <span>Find opportunities</span>
@@ -239,21 +239,21 @@ function OpportunitiesContent() {
           <aside className="lg:col-span-3">
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#17365D]">
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
                   <SlidersHorizontal className="h-4 w-4" />
                   Filters
                 </span>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="text-xs font-medium text-[#2F75B5] hover:underline"
+                  className="text-xs font-medium text-blue hover:underline"
                 >
                   Reset
                 </button>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937]">Region</label>
+                <label className="block text-xs font-semibold text-text">Region</label>
                 <select
                   value={targetRegion}
                   onChange={(e) => setTargetRegion(e.target.value)}
@@ -267,7 +267,7 @@ function OpportunitiesContent() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937]">
+                <label className="block text-xs font-semibold text-text">
                   Import value threshold
                 </label>
                 <select
@@ -283,7 +283,7 @@ function OpportunitiesContent() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937]">
+                <label className="block text-xs font-semibold text-text">
                   Minimum 3-year growth
                 </label>
                 <select
@@ -298,19 +298,19 @@ function OpportunitiesContent() {
               </div>
 
               <div>
-                <label className="flex items-center gap-2 text-xs font-medium text-[#1F2937]">
+                <label className="flex items-center gap-2 text-xs font-medium text-text">
                   <input
                     type="checkbox"
                     checked={pakistanHistoryOnly}
                     onChange={(e) => setPakistanHistoryOnly(e.target.checked)}
-                    className="rounded border-slate-300 text-[#17365D]"
+                    className="rounded border-slate-300 text-navy"
                   />
                   <span>Pakistan export share ≥ 10%</span>
                 </label>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937]">
+                <label className="block text-xs font-semibold text-text">
                   Tariff / access level
                 </label>
                 <select
@@ -325,7 +325,7 @@ function OpportunitiesContent() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937]">
+                <label className="block text-xs font-semibold text-text">
                   Competition level
                 </label>
                 <select
@@ -341,7 +341,7 @@ function OpportunitiesContent() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937]">
+                <label className="block text-xs font-semibold text-text">
                   Data confidence
                 </label>
                 <select
@@ -361,16 +361,16 @@ function OpportunitiesContent() {
           {/* Main Area */}
           <div className="space-y-6 lg:col-span-9">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#667085]">
-                Showing <strong className="text-[#17365D]">{filteredMarkets.length}</strong> ranked
-                markets for <strong className="text-[#17365D]">{productQuery}</strong>
+              <p className="text-xs font-medium text-muted">
+                Showing <strong className="text-navy">{filteredMarkets.length}</strong> ranked
+                markets for <strong className="text-navy">{productQuery}</strong>
               </p>
               <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => setViewMode("cards")}
                   className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
-                    viewMode === "cards" ? "bg-[#D9EAF7] text-[#17365D]" : "text-[#667085]"
+                    viewMode === "cards" ? "bg-light-blue text-navy" : "text-muted"
                   }`}
                 >
                   <LayoutGrid className="h-3.5 w-3.5" />
@@ -380,7 +380,7 @@ function OpportunitiesContent() {
                   type="button"
                   onClick={() => setViewMode("table")}
                   className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium ${
-                    viewMode === "table" ? "bg-[#D9EAF7] text-[#17365D]" : "text-[#667085]"
+                    viewMode === "table" ? "bg-light-blue text-navy" : "text-muted"
                   }`}
                 >
                   <TableIcon className="h-3.5 w-3.5" />
@@ -400,23 +400,20 @@ function OpportunitiesContent() {
                     <div
                       key={m.id}
                       className={`rounded-xl border bg-white p-5 shadow-xs transition-colors ${
-                        isSelected ? "border-[#2F75B5] ring-1 ring-[#D9EAF7]" : "border-slate-200"
+                        isSelected ? "border-blue ring-1 ring-light-blue" : "border-slate-200"
                       }`}
                     >
                       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                         <div>
                           <div className="flex flex-wrap items-center gap-2.5">
-                            <span className="text-xl" aria-hidden="true">
-                              {m.flag}
-                            </span>
-                            <h2 className="text-lg font-bold text-[#17365D]">{m.country}</h2>
-                            <span className="font-mono-tabular rounded bg-[#D9EAF7] px-2.5 py-0.5 text-xs font-bold text-[#17365D]">
+                            <h2 className="text-lg font-bold text-navy">{m.country}</h2>
+                            <span className="font-mono-tabular rounded bg-light-blue px-2.5 py-0.5 text-xs font-bold text-navy">
                               Score: {m.opportunityScore}/100
                             </span>
                             <ConfidenceBadge level={m.confidence} />
                             <AccessBadge level={m.accessLevel} />
                           </div>
-                          <p className="mt-1.5 text-xs text-[#667085]">
+                          <p className="mt-1.5 text-xs text-muted">
                             {m.product} · HS {m.hsCode} · Updated {m.lastUpdated} ·{" "}
                             {m.evidenceCount} observations
                           </p>
@@ -428,8 +425,8 @@ function OpportunitiesContent() {
                             onClick={() => toggleSaveMarket(m.id)}
                             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold ${
                               isSaved
-                                ? "border-[#198754] bg-[#ECFDF5] text-[#198754]"
-                                : "border-slate-200 bg-white text-[#17365D] hover:bg-slate-50"
+                                ? "border-green bg-[#ECFDF5] text-green"
+                                : "border-slate-200 bg-white text-navy hover:bg-slate-50"
                             }`}
                           >
                             {isSaved ? (
@@ -442,7 +439,7 @@ function OpportunitiesContent() {
                           <button
                             type="button"
                             onClick={() => setSelectedMarketId(m.id)}
-                            className="rounded-lg bg-[#17365D] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#102642]"
+                            className="rounded-lg bg-navy px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-navy-dark"
                           >
                             View full analysis
                           </button>
@@ -450,40 +447,40 @@ function OpportunitiesContent() {
                       </div>
 
                       {/* Key Metrics Row */}
-                      <div className="mt-4 grid gap-3 rounded-lg bg-[#F5F7FA] p-3.5 sm:grid-cols-4">
+                      <div className="mt-4 grid gap-3 rounded-lg bg-bg p-3.5 sm:grid-cols-4">
                         <div>
-                          <span className="block text-[11px] text-[#667085]">Import value</span>
-                          <span className="font-mono-tabular text-sm font-bold text-[#1F2937]">
+                          <span className="block text-[11px] text-muted">Import value</span>
+                          <span className="font-mono-tabular text-sm font-bold text-text">
                             ${m.importValueUsdM.toFixed(1)}M
                           </span>
                         </div>
                         <div>
-                          <span className="block text-[11px] text-[#667085]">3-year growth</span>
-                          <span className="font-mono-tabular text-sm font-bold text-[#198754]">
+                          <span className="block text-[11px] text-muted">3-year growth</span>
+                          <span className="font-mono-tabular text-sm font-bold text-green">
                             +{m.threeYearGrowthPct}%
                           </span>
                         </div>
                         <div>
-                          <span className="block text-[11px] text-[#667085]">
+                          <span className="block text-[11px] text-muted">
                             Pakistan export value
                           </span>
-                          <span className="font-mono-tabular text-sm font-bold text-[#17365D]">
+                          <span className="font-mono-tabular text-sm font-bold text-navy">
                             ${m.pakistanExportUsdM}M{" "}
-                            <span className="text-[11px] font-normal text-[#667085]">
+                            <span className="text-[11px] font-normal text-muted">
                               (PKR {m.pakistanExportPkrB}B)
                             </span>
                           </span>
                         </div>
                         <div>
-                          <span className="block text-[11px] text-[#667085]">Top competitors</span>
-                          <span className="text-xs font-medium text-[#1F2937]">
+                          <span className="block text-[11px] text-muted">Top competitors</span>
+                          <span className="text-xs font-medium text-text">
                             {m.topCompetitors.map((c) => `${c.country} ${c.sharePct}%`).join(" · ")}
                           </span>
                         </div>
                       </div>
 
-                      <p className="mt-3 text-xs text-[#667085]">
-                        <strong className="text-[#1F2937]">Score explanation:</strong>{" "}
+                      <p className="mt-3 text-xs text-muted">
+                        <strong className="text-text">Score explanation:</strong>{" "}
                         {m.scoreExplanation.slice(0, 2).join("; ")}.
                       </p>
                     </div>
@@ -493,7 +490,7 @@ function OpportunitiesContent() {
             ) : (
               <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
                 <table className="w-full min-w-[760px] text-left text-xs">
-                  <thead className="border-b border-slate-200 bg-[#F5F7FA] text-[#667085]">
+                  <thead className="border-b border-slate-200 bg-bg text-muted">
                     <tr>
                       <th className="px-4 py-3 font-semibold">Country</th>
                       <th className="px-4 py-3 font-semibold">Score</th>
@@ -508,14 +505,14 @@ function OpportunitiesContent() {
                   <tbody className="divide-y divide-slate-100">
                     {filteredMarkets.map((m) => (
                       <tr key={m.id} className="hover:bg-slate-50">
-                        <td className="px-4 py-3 font-semibold text-[#17365D]">
-                          {m.flag} {m.country}
+                        <td className="px-4 py-3 font-semibold text-navy">
+                          {m.country}
                         </td>
                         <td className="font-mono-tabular px-4 py-3 font-bold">
                           {m.opportunityScore}/100
                         </td>
                         <td className="font-mono-tabular px-4 py-3">${m.importValueUsdM}M</td>
-                        <td className="font-mono-tabular px-4 py-3 font-semibold text-[#198754]">
+                        <td className="font-mono-tabular px-4 py-3 font-semibold text-green">
                           +{m.threeYearGrowthPct}%
                         </td>
                         <td className="font-mono-tabular px-4 py-3">${m.pakistanExportUsdM}M</td>
@@ -529,14 +526,14 @@ function OpportunitiesContent() {
                           <button
                             type="button"
                             onClick={() => setSelectedMarketId(m.id)}
-                            className="font-semibold text-[#2F75B5] hover:underline"
+                            className="font-semibold text-blue hover:underline"
                           >
                             Explain
                           </button>
                           <button
                             type="button"
                             onClick={() => toggleSaveMarket(m.id)}
-                            className="font-semibold text-[#17365D] hover:underline"
+                            className="font-semibold text-navy hover:underline"
                           >
                             {savedMarketIds.includes(m.id) ? "Saved" : "Save"}
                           </button>
@@ -551,32 +548,32 @@ function OpportunitiesContent() {
             {/* Score Explanation & Full Analysis Panel */}
             <section
               aria-label="Opportunity score explanation"
-              className="rounded-xl border border-[#B6D4EC] bg-white p-6 shadow-xs"
+              className="rounded-xl border border-[#B8DED0] bg-white p-6 shadow-xs"
             >
               <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xl">{activeMarket.flag}</span>
-                    <h2 className="text-lg font-bold text-[#17365D]">
+
+                    <h2 className="text-lg font-bold text-navy">
                       Why {activeMarket.country} ranks{" "}
                       {activeMarket.opportunityScore >= 80 ? "highly" : `at ${activeMarket.opportunityScore}/100`}
                     </h2>
                   </div>
-                  <p className="mt-1 text-xs text-[#667085]">
+                  <p className="mt-1 text-xs text-muted">
                     Transparent scoring methodology — never an unexplained AI score
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Link
                     href={`/buyers?country=${encodeURIComponent(activeMarket.country)}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#17365D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#102642]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
                   >
                     <Users className="h-3.5 w-3.5" />
                     <span>Find buyers</span>
                   </Link>
                   <Link
                     href="/assistant"
-                    className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-[#17365D] hover:bg-slate-50"
+                    className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-50"
                   >
                     Ask Copilot about {activeMarket.country}
                   </Link>
@@ -587,11 +584,11 @@ function OpportunitiesContent() {
                 {/* Bullet Explanation + Weighted Factors */}
                 <div className="space-y-4 lg:col-span-7">
                   <div>
-                    <h3 className="text-xs font-semibold text-[#17365D]">Key drivers</h3>
-                    <ul className="mt-2 space-y-1.5 text-xs text-[#1F2937]">
+                    <h3 className="text-xs font-semibold text-navy">Key drivers</h3>
+                    <ul className="mt-2 space-y-1.5 text-xs text-text">
                       {activeMarket.scoreExplanation.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#198754]" />
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -599,32 +596,32 @@ function OpportunitiesContent() {
                   </div>
 
                   <div>
-                    <h3 className="text-xs font-semibold text-[#17365D]">
+                    <h3 className="text-xs font-semibold text-navy">
                       Score calculation breakdown ({activeMarket.opportunityScore}/100)
                     </h3>
                     <div className="mt-2.5 space-y-2.5">
                       {activeMarket.scoreFactors.map((factor) => {
                         const pct = Math.round((factor.score / factor.maxScore) * 100);
                         return (
-                          <div key={factor.label} className="rounded-lg bg-[#F5F7FA] p-2.5">
+                          <div key={factor.label} className="rounded-lg bg-bg p-2.5">
                             <div className="flex items-center justify-between text-xs">
-                              <span className="font-semibold text-[#1F2937]">
+                              <span className="font-semibold text-text">
                                 {factor.label}{" "}
-                                <span className="font-normal text-[#667085]">
+                                <span className="font-normal text-muted">
                                   ({factor.weightPct}% weight)
                                 </span>
                               </span>
-                              <span className="font-mono-tabular font-bold text-[#17365D]">
+                              <span className="font-mono-tabular font-bold text-navy">
                                 {factor.score}/{factor.maxScore}
                               </span>
                             </div>
                             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                               <div
-                                className="h-full rounded-full bg-[#2F75B5]"
+                                className="h-full rounded-full bg-blue"
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
-                            <p className="mt-1 text-[11px] text-[#667085]">{factor.rationale}</p>
+                            <p className="mt-1 text-[11px] text-muted">{factor.rationale}</p>
                           </div>
                         );
                       })}
@@ -634,17 +631,17 @@ function OpportunitiesContent() {
 
                 {/* Right Column: Market Access, Limitations, Sources */}
                 <div className="space-y-4 lg:col-span-5">
-                  <div className="rounded-xl border border-slate-200 bg-[#F5F7FA] p-4">
+                  <div className="rounded-xl border border-slate-200 bg-bg p-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#17365D]">
+                      <span className="text-xs font-semibold text-navy">
                         Tariff & Market Access
                       </span>
                       <FitBadge level={activeMarket.pakistanFit} />
                     </div>
-                    <p className="mt-1.5 text-xs font-semibold text-[#1F2937]">
+                    <p className="mt-1.5 text-xs font-semibold text-text">
                       {activeMarket.tariffIndicator}
                     </p>
-                    <ul className="mt-2 space-y-1.5 text-xs text-[#667085]">
+                    <ul className="mt-2 space-y-1.5 text-xs text-muted">
                       {activeMarket.accessNotes.map((note) => (
                         <li key={note}>• {note}</li>
                       ))}
@@ -657,13 +654,13 @@ function OpportunitiesContent() {
                       <span>Data limitations</span>
                     </div>
                     <p className="mt-1 text-[#9A6F09]">{activeMarket.dataLimitations}</p>
-                    <p className="mt-2 font-semibold text-[#1F2937]">Suggested validation step:</p>
-                    <p className="mt-0.5 text-[#1F2937]">{activeMarket.suggestedValidationStep}</p>
+                    <p className="mt-2 font-semibold text-text">Suggested validation step:</p>
+                    <p className="mt-0.5 text-text">{activeMarket.suggestedValidationStep}</p>
                   </div>
 
                   <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#17365D]">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#198754]" />
+                    <div className="flex items-center gap-1.5 font-semibold text-navy">
+                      <ShieldCheck className="h-3.5 w-3.5 text-green" />
                       <span>Verified Sources & Dates</span>
                     </div>
                     <div className="mt-2 space-y-1.5">
@@ -676,12 +673,12 @@ function OpportunitiesContent() {
                             href={src.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-[#2F75B5] hover:underline"
+                            className="inline-flex items-center gap-1 font-medium text-blue hover:underline"
                           >
                             <span>{src.name}</span>
                             <ExternalLink className="h-3 w-3" />
                           </a>
-                          <span className="font-mono-tabular text-[11px] text-[#667085]">
+                          <span className="font-mono-tabular text-[11px] text-muted">
                             {src.collectedDate}
                           </span>
                         </div>
@@ -700,7 +697,7 @@ function OpportunitiesContent() {
 
 export default function OpportunitiesPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-sm text-[#667085]">Loading opportunities...</div>}>
+    <Suspense fallback={<div className="p-8 text-sm text-muted">Loading opportunities...</div>}>
       <OpportunitiesContent />
     </Suspense>
   );

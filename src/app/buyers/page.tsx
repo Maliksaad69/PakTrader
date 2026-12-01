@@ -90,15 +90,15 @@ function BuyersContent() {
   const statusBadgeStyle = (status: BuyerLead["status"]) => {
     switch (status) {
       case "Saved":
-        return "bg-[#D9EAF7] text-[#17365D]";
+        return "bg-light-blue text-navy";
       case "Contacted":
-        return "bg-[#ECFDF5] text-[#198754]";
+        return "bg-[#ECFDF5] text-green";
       case "Researching":
         return "bg-[#FEF9E7] text-[#9A6F09]";
       case "Outreach List":
         return "bg-indigo-50 text-indigo-700";
       default:
-        return "bg-slate-100 text-[#667085]";
+        return "bg-slate-100 text-muted";
     }
   };
 
@@ -109,18 +109,18 @@ function BuyersContent() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight text-[#17365D]">
+              <h1 className="text-2xl font-bold tracking-tight text-navy">
                 International Buyer Discovery
               </h1>
               <IllustrativeTag label="Illustrative example profiles" />
             </div>
-            <p className="mt-1 text-sm text-[#667085]">
+            <p className="mt-1 text-sm text-muted">
               Find and organize relevant importers, distributors, retailers, and sourcing companies.
             </p>
           </div>
           <Link
             href="/saved"
-            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#17365D] hover:bg-slate-50"
+            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-50"
           >
             View saved buyers & outreach list
           </Link>
@@ -133,31 +133,31 @@ function BuyersContent() {
         >
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">Product</label>
+              <label className="block text-xs font-semibold text-text">Product</label>
               <input
                 type="text"
                 value={productFilter}
                 onChange={(e) => setProductFilter(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">
+              <label className="block text-xs font-semibold text-text">
                 <TradeTermTooltip term="HS Code" />
               </label>
               <input
                 type="text"
                 value={hsFilter}
                 onChange={(e) => setHsFilter(e.target.value)}
-                className="font-mono-tabular mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="font-mono-tabular mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">Country</label>
+              <label className="block text-xs font-semibold text-text">Country</label>
               <select
                 value={countryFilter}
                 onChange={(e) => setCountryFilter(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               >
                 <option value="All">All countries</option>
                 <option value="Germany">Germany</option>
@@ -167,11 +167,11 @@ function BuyersContent() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">Buyer type</label>
+              <label className="block text-xs font-semibold text-text">Buyer type</label>
               <select
                 value={buyerTypeFilter}
                 onChange={(e) => setBuyerTypeFilter(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               >
                 <option value="All">All buyer types</option>
                 <option value="Importer">Importer</option>
@@ -182,11 +182,11 @@ function BuyersContent() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">Company size</label>
+              <label className="block text-xs font-semibold text-text">Company size</label>
               <select
                 value={sizeFilter}
                 onChange={(e) => setSizeFilter(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               >
                 <option value="All">All company sizes</option>
                 <option value="SME (20-100)">SME (20-100)</option>
@@ -195,13 +195,13 @@ function BuyersContent() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">
+              <label className="block text-xs font-semibold text-text">
                 Evidence freshness
               </label>
               <select
                 value={freshnessFilter}
                 onChange={(e) => setFreshnessFilter(e.target.value as FreshnessStatus | "All")}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               >
                 <option value="All">Any freshness</option>
                 <option value="Fresh">Fresh</option>
@@ -209,11 +209,11 @@ function BuyersContent() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">Confidence level</label>
+              <label className="block text-xs font-semibold text-text">Confidence level</label>
               <select
                 value={confidenceFilter}
                 onChange={(e) => setConfidenceFilter(e.target.value as ConfidenceLevel | "All")}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue focus:outline-none"
               >
                 <option value="All">All confidence levels</option>
                 <option value="High">High</option>
@@ -224,7 +224,7 @@ function BuyersContent() {
             <div className="flex items-end">
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#17365D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#102642]"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
               >
                 <Search className="h-3.5 w-3.5" />
                 <span>Find buyers</span>
@@ -234,8 +234,8 @@ function BuyersContent() {
         </form>
 
         {/* Mandatory Information Banner */}
-        <div className="flex items-start gap-3 rounded-xl border border-[#B6D4EC] bg-[#D9EAF7]/50 px-4 py-3 text-xs text-[#17365D]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2F75B5]" />
+        <div className="flex items-start gap-3 rounded-xl border border-[#B8DED0] bg-light-blue/50 px-4 py-3 text-xs text-navy">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
           <p>
             <strong>Buyer candidates are ranked by product relevance and evidence.</strong> A lead is
             not a guarantee that the company is currently buying. Mock company entries below are
@@ -250,7 +250,7 @@ function BuyersContent() {
             {/* Desktop & Tablet Table */}
             <div className="hidden overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs md:block">
               <table className="w-full min-w-[920px] text-left text-xs">
-                <thead className="border-b border-slate-200 bg-[#F5F7FA] text-[#667085]">
+                <thead className="border-b border-slate-200 bg-bg text-muted">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Company</th>
                     <th className="px-4 py-3 font-semibold">Country</th>
@@ -265,41 +265,41 @@ function BuyersContent() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredBuyers.map((buyer) => (
-                    <tr key={buyer.id} className="hover:bg-[#F5F7FA]/60">
+                    <tr key={buyer.id} className="hover:bg-bg/60">
                       <td className="px-4 py-3.5">
                         <Link
                           href={`/buyers/${buyer.id}`}
-                          className="font-semibold text-[#17365D] hover:text-[#2F75B5] hover:underline"
+                          className="font-semibold text-navy hover:text-blue hover:underline"
                         >
                           {buyer.companyName}
                         </Link>
                         <div className="mt-0.5 flex items-center gap-1.5">
-                          <span className="text-[11px] text-[#667085]">{buyer.city}</span>
-                          <span className="rounded border border-slate-200 bg-slate-50 px-1 py-0.2 text-[10px] text-[#667085]">
+                          <span className="text-[11px] text-muted">{buyer.city}</span>
+                          <span className="rounded border border-slate-200 bg-slate-50 px-1 py-0.2 text-[10px] text-muted">
                             Illustrative
                           </span>
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 font-medium text-[#1F2937]">
-                        {buyer.flag} {buyer.country}
+                      <td className="px-4 py-3.5 font-medium text-text">
+                        {buyer.country}
                       </td>
-                      <td className="px-4 py-3.5 text-[#667085]">{buyer.buyerType}</td>
+                      <td className="px-4 py-3.5 text-muted">{buyer.buyerType}</td>
                       <td className="px-4 py-3.5">
                         <span
                           className={`font-semibold ${
-                            buyer.productRelevance === "High" ? "text-[#198754]" : "text-[#9A6F09]"
+                            buyer.productRelevance === "High" ? "text-green" : "text-[#9A6F09]"
                           }`}
                         >
                           {buyer.productRelevance} ({buyer.relevanceScore}%)
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 text-[#1F2937]">
+                      <td className="px-4 py-3.5 text-text">
                         <div>{buyer.evidenceSummary}</div>
                         <div className="mt-1">
                           <FreshnessBadge status={buyer.evidenceFreshness} />
                         </div>
                       </td>
-                      <td className="font-mono-tabular px-4 py-3.5 text-[#667085]">
+                      <td className="font-mono-tabular px-4 py-3.5 text-muted">
                         {buyer.lastVerified}
                       </td>
                       <td className="px-4 py-3.5">
@@ -319,7 +319,7 @@ function BuyersContent() {
                           <Link
                             href={`/buyers/${buyer.id}`}
                             title="View details"
-                            className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-[#17365D] hover:bg-slate-50"
+                            className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-navy hover:bg-slate-50"
                           >
                             <Eye className="h-3 w-3" />
                             <span>View</span>
@@ -330,8 +330,8 @@ function BuyersContent() {
                             title="Save buyer"
                             className={`rounded border p-1 ${
                               buyer.status === "Saved"
-                                ? "border-[#198754] bg-[#ECFDF5] text-[#198754]"
-                                : "border-slate-200 bg-white text-[#667085] hover:text-[#17365D]"
+                                ? "border-green bg-[#ECFDF5] text-green"
+                                : "border-slate-200 bg-white text-muted hover:text-navy"
                             }`}
                           >
                             {buyer.status === "Saved" ? (
@@ -347,7 +347,7 @@ function BuyersContent() {
                               setNoteDraft("");
                             }}
                             title="Add note"
-                            className="rounded border border-slate-200 bg-white p-1 text-[#667085] hover:text-[#17365D]"
+                            className="rounded border border-slate-200 bg-white p-1 text-muted hover:text-navy"
                           >
                             <MessageSquarePlus className="h-3.5 w-3.5" />
                           </button>
@@ -355,7 +355,7 @@ function BuyersContent() {
                             type="button"
                             onClick={() => markBuyerContacted(buyer.id)}
                             title="Mark contacted"
-                            className="rounded border border-slate-200 bg-white p-1 text-[#667085] hover:text-[#198754]"
+                            className="rounded border border-slate-200 bg-white p-1 text-muted hover:text-green"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                           </button>
@@ -380,19 +380,19 @@ function BuyersContent() {
                       <div>
                         <Link
                           href={`/buyers/${buyer.id}`}
-                          className="text-sm font-bold text-[#17365D]"
+                          className="text-sm font-bold text-navy"
                         >
                           {buyer.companyName}
                         </Link>
-                        <p className="mt-0.5 text-xs text-[#667085]">
-                          {buyer.flag} {buyer.country} · {buyer.buyerType}
+                        <p className="mt-0.5 text-xs text-muted">
+                          {buyer.country} · {buyer.buyerType}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => toggleMobileExpand(buyer.id)}
                         aria-label="Toggle buyer details"
-                        className="rounded-lg border border-slate-200 p-1.5 text-[#667085]"
+                        className="rounded-lg border border-slate-200 p-1.5 text-muted"
                       >
                         {expanded ? (
                           <ChevronUp className="h-4 w-4" />
@@ -411,32 +411,32 @@ function BuyersContent() {
                       >
                         {buyer.status}
                       </span>
-                      <span className="font-mono-tabular text-[11px] text-[#667085]">
+                      <span className="font-mono-tabular text-[11px] text-muted">
                         Verified {buyer.lastVerified}
                       </span>
                     </div>
 
                     {expanded && (
                       <div className="mt-3 space-y-2.5 border-t border-slate-100 pt-3 text-xs">
-                        <p className="text-[#667085]">
-                          <strong className="text-[#1F2937]">Relevance:</strong>{" "}
+                        <p className="text-muted">
+                          <strong className="text-text">Relevance:</strong>{" "}
                           {buyer.productRelevance} ({buyer.relevanceScore}%)
                         </p>
-                        <p className="text-[#667085]">
-                          <strong className="text-[#1F2937]">Evidence:</strong>{" "}
+                        <p className="text-muted">
+                          <strong className="text-text">Evidence:</strong>{" "}
                           {buyer.evidenceSummary}
                         </p>
                         <div className="flex flex-wrap gap-2 pt-1">
                           <Link
                             href={`/buyers/${buyer.id}`}
-                            className="rounded-lg bg-[#17365D] px-3 py-1.5 text-xs font-semibold text-white"
+                            className="rounded-lg bg-navy px-3 py-1.5 text-xs font-semibold text-white"
                           >
                             View details
                           </Link>
                           <button
                             type="button"
                             onClick={() => toggleSaveBuyer(buyer.id)}
-                            className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#17365D]"
+                            className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-navy"
                           >
                             {buyer.status === "Saved" ? "Saved" : "Save"}
                           </button>
@@ -446,7 +446,7 @@ function BuyersContent() {
                               setNoteModalBuyer(buyer);
                               setNoteDraft("");
                             }}
-                            className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#17365D]"
+                            className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-navy"
                           >
                             Add note
                           </button>
@@ -465,13 +465,13 @@ function BuyersContent() {
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
             <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-sm font-bold text-[#17365D]">
+                <h3 className="text-sm font-bold text-navy">
                   Add research note — {noteModalBuyer.companyName}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setNoteModalBuyer(null)}
-                  className="rounded p-1 text-[#667085] hover:bg-slate-100"
+                  className="rounded p-1 text-muted hover:bg-slate-100"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -481,13 +481,13 @@ function BuyersContent() {
                 value={noteDraft}
                 onChange={(e) => setNoteDraft(e.target.value)}
                 placeholder="e.g., Verify BSCI audit compatibility and target 500 GSM quote..."
-                className="mt-3 w-full rounded-lg border border-slate-300 p-3 text-xs focus:border-[#2F75B5] focus:outline-none"
+                className="mt-3 w-full rounded-lg border border-slate-300 p-3 text-xs focus:border-blue focus:outline-none"
               />
               <div className="mt-4 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setNoteModalBuyer(null)}
-                  className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-[#667085]"
+                  className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-muted"
                 >
                   Cancel
                 </button>
@@ -497,7 +497,7 @@ function BuyersContent() {
                     addBuyerNote(noteModalBuyer.id, noteDraft);
                     setNoteModalBuyer(null);
                   }}
-                  className="rounded-lg bg-[#17365D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#102642]"
+                  className="rounded-lg bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
                 >
                   Save note
                 </button>
@@ -512,7 +512,7 @@ function BuyersContent() {
 
 export default function BuyersPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-sm text-[#667085]">Loading buyer discovery...</div>}>
+    <Suspense fallback={<div className="p-8 text-sm text-muted">Loading buyer discovery...</div>}>
       <BuyersContent />
     </Suspense>
   );

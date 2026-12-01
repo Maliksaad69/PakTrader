@@ -33,19 +33,19 @@ export default function SavedPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold tracking-tight text-[#17365D]">
+              <h1 className="text-2xl font-bold tracking-tight text-navy">
                 Saved Markets and Buyers
               </h1>
               <IllustrativeTag />
             </div>
-            <p className="mt-1 text-sm text-[#667085]">
+            <p className="mt-1 text-sm text-muted">
               Organize shortlisted countries, illustrative buyer candidates, and saved Copilot
               research answers.
             </p>
           </div>
           <Link
             href="/reports"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#17365D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#102642]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
           >
             <span>Compile into report</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -59,8 +59,8 @@ export default function SavedPage() {
             onClick={() => setActiveTab("markets")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold ${
               activeTab === "markets"
-                ? "bg-[#17365D] text-white"
-                : "bg-white text-[#667085] border border-slate-200 hover:text-[#17365D]"
+                ? "bg-navy text-white"
+                : "bg-white text-muted border border-slate-200 hover:text-navy"
             }`}
           >
             <Bookmark className="h-3.5 w-3.5" />
@@ -71,8 +71,8 @@ export default function SavedPage() {
             onClick={() => setActiveTab("buyers")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold ${
               activeTab === "buyers"
-                ? "bg-[#17365D] text-white"
-                : "bg-white text-[#667085] border border-slate-200 hover:text-[#17365D]"
+                ? "bg-navy text-white"
+                : "bg-white text-muted border border-slate-200 hover:text-navy"
             }`}
           >
             <Users className="h-3.5 w-3.5" />
@@ -83,8 +83,8 @@ export default function SavedPage() {
             onClick={() => setActiveTab("research")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold ${
               activeTab === "research"
-                ? "bg-[#17365D] text-white"
-                : "bg-white text-[#667085] border border-slate-200 hover:text-[#17365D]"
+                ? "bg-navy text-white"
+                : "bg-white text-muted border border-slate-200 hover:text-navy"
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" />
@@ -110,10 +110,10 @@ export default function SavedPage() {
                   >
                     <div className="flex items-start justify-between">
                       <div>
-                        <span className="text-lg font-bold text-[#17365D]">
-                          {m.flag} {m.country}
+                        <span className="text-lg font-bold text-navy">
+                          {m.country}
                         </span>
-                        <p className="mt-0.5 text-xs text-[#667085]">
+                        <p className="mt-0.5 text-xs text-muted">
                           {m.product} · HS {m.hsCode}
                         </p>
                       </div>
@@ -121,14 +121,14 @@ export default function SavedPage() {
                         type="button"
                         onClick={() => toggleSaveMarket(m.id)}
                         aria-label={`Remove ${m.country}`}
-                        className="rounded-lg border border-slate-200 p-1.5 text-[#667085] hover:text-[#B42318]"
+                        className="rounded-lg border border-slate-200 p-1.5 text-muted hover:text-red"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
 
                     <div className="mt-4 flex flex-wrap items-center gap-2">
-                      <span className="font-mono-tabular rounded bg-[#D9EAF7] px-2.5 py-0.5 text-xs font-bold text-[#17365D]">
+                      <span className="font-mono-tabular rounded bg-light-blue px-2.5 py-0.5 text-xs font-bold text-navy">
                         {m.opportunityScore}/100
                       </span>
                       <AccessBadge level={m.accessLevel} />
@@ -138,13 +138,13 @@ export default function SavedPage() {
                     <div className="mt-4 flex gap-3 text-xs font-semibold">
                       <Link
                         href={`/opportunities?country=${encodeURIComponent(m.country)}`}
-                        className="text-[#2F75B5] hover:underline"
+                        className="text-blue hover:underline"
                       >
                         View analysis
                       </Link>
                       <Link
                         href={`/buyers?country=${encodeURIComponent(m.country)}`}
-                        className="text-[#17365D] hover:underline"
+                        className="text-navy hover:underline"
                       >
                         Find buyers
                       </Link>
@@ -176,18 +176,18 @@ export default function SavedPage() {
                       <div>
                         <Link
                           href={`/buyers/${b.id}`}
-                          className="text-base font-bold text-[#17365D] hover:underline"
+                          className="text-base font-bold text-navy hover:underline"
                         >
                           {b.companyName}
                         </Link>
-                        <p className="mt-0.5 text-xs text-[#667085]">
-                          {b.flag} {b.country} · {b.buyerType} · Verified {b.lastVerified}
+                        <p className="mt-0.5 text-xs text-muted">
+                          {b.country} · {b.buyerType} · Verified {b.lastVerified}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => toggleSaveBuyer(b.id)}
-                        className="rounded-lg border border-slate-200 p-1.5 text-[#667085] hover:text-[#B42318]"
+                        className="rounded-lg border border-slate-200 p-1.5 text-muted hover:text-red"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -195,21 +195,21 @@ export default function SavedPage() {
 
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                       <ConfidenceBadge level={b.confidence} showLabel={false} />
-                      <span className="rounded-full bg-[#D9EAF7] px-2.5 py-0.5 text-[11px] font-semibold text-[#17365D]">
+                      <span className="rounded-full bg-light-blue px-2.5 py-0.5 text-[11px] font-semibold text-navy">
                         {b.status}
                       </span>
                       {b.inOutreachList && (
-                        <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-semibold text-[#198754]">
+                        <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-semibold text-green">
                           Outreach list
                         </span>
                       )}
                     </div>
 
-                    <p className="mt-3 text-xs text-[#667085]">{b.suggestedOutreachAngle}</p>
+                    <p className="mt-3 text-xs text-muted">{b.suggestedOutreachAngle}</p>
                     <div className="mt-3">
                       <Link
                         href={`/buyers/${b.id}`}
-                        className="text-xs font-semibold text-[#2F75B5] hover:underline"
+                        className="text-xs font-semibold text-blue hover:underline"
                       >
                         Open buyer detail & notes →
                       </Link>
@@ -239,23 +239,23 @@ export default function SavedPage() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-base font-bold text-[#17365D]">{ans.summaryTitle}</h3>
-                        <p className="mt-0.5 text-xs text-[#667085]">{ans.dataDates}</p>
+                        <h3 className="text-base font-bold text-navy">{ans.summaryTitle}</h3>
+                        <p className="mt-0.5 text-xs text-muted">{ans.dataDates}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => toggleSaveResearchAnswer(ans.id)}
-                        className="rounded-lg border border-slate-200 p-1.5 text-[#667085] hover:text-[#B42318]"
+                        className="rounded-lg border border-slate-200 p-1.5 text-muted hover:text-red"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
-                    <p className="mt-3 text-sm text-[#1F2937]">{ans.sections?.recommendation}</p>
+                    <p className="mt-3 text-sm text-text">{ans.sections?.recommendation}</p>
                     <div className="mt-3 flex items-center justify-between">
                       {ans.confidence && <ConfidenceBadge level={ans.confidence} />}
                       <Link
                         href="/assistant"
-                        className="text-xs font-semibold text-[#2F75B5] hover:underline"
+                        className="text-xs font-semibold text-blue hover:underline"
                       >
                         View full answer in Assistant →
                       </Link>

@@ -17,9 +17,10 @@ const ibmMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pakistan Export Copilot — Trade Intelligence Platform",
+  title: "PakTrader — Pakistan Export Intelligence",
+  icons: { icon: "/favicon.svg" },
   description:
-    "Find better markets. Discover relevant buyers. Export with evidence. AI-powered trade intelligence for Pakistani exporters and manufacturers.",
+    "Find better markets. Discover relevant buyers. Export with evidence. Explore an illustrative trade research workspace for Pakistani exporters.",
 };
 
 export default function RootLayout({
@@ -29,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${jakarta.variable} ${ibmMono.variable}`}>
-      <body className="min-h-screen bg-[#F5F7FA] text-[#1F2937] antialiased">
+      <body className="min-h-screen bg-bg text-text antialiased">
         <AppProvider>{children}</AppProvider>
       </body>
     </html>

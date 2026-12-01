@@ -67,10 +67,10 @@ export default function SettingsPage() {
     <AppShell>
       <div className="mx-auto max-w-5xl space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#17365D]">
+          <h1 className="text-2xl font-bold tracking-tight text-navy">
             Workspace & Account Settings
           </h1>
-          <p className="mt-1 text-sm text-[#667085]">
+          <p className="mt-1 text-sm text-muted">
             Manage company details, HS codes, private document uploads, privacy controls, and
             language preferences.
           </p>
@@ -82,13 +82,13 @@ export default function SettingsPage() {
           className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-5"
         >
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-            <Building2 className="h-4 w-4 text-[#17365D]" />
-            <h2 className="text-base font-bold text-[#17365D]">Company profile</h2>
+            <Building2 className="h-4 w-4 text-navy" />
+            <h2 className="text-base font-bold text-navy">Company profile</h2>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">Company name</label>
+              <label className="block text-xs font-semibold text-text">Company name</label>
               <input
                 type="text"
                 value={companyName}
@@ -97,7 +97,7 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">City in Pakistan</label>
+              <label className="block text-xs font-semibold text-text">City in Pakistan</label>
               <input
                 type="text"
                 value={city}
@@ -106,7 +106,7 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">Website</label>
+              <label className="block text-xs font-semibold text-text">Website</label>
               <input
                 type="url"
                 value={website}
@@ -115,7 +115,7 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937]">Primary HS code</label>
+              <label className="block text-xs font-semibold text-text">Primary HS code</label>
               <input
                 type="text"
                 value={hsCode}
@@ -127,11 +127,11 @@ export default function SettingsPage() {
 
           <div className="grid gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2">
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#17365D]">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-navy">
                 <Package className="h-3.5 w-3.5" />
                 <span>Products & HS codes</span>
               </div>
-              <p className="mt-1 text-xs text-[#667085]">
+              <p className="mt-1 text-xs text-muted">
                 Cotton Towels (6302.60) · Bed Linen (6302.31) · Home Textiles (6302.91)
               </p>
               <input
@@ -142,11 +142,11 @@ export default function SettingsPage() {
               />
             </div>
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#17365D]">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-navy">
                 <Globe className="h-3.5 w-3.5" />
                 <span>Monitored export markets</span>
               </div>
-              <p className="mt-1 text-xs text-[#667085]">
+              <p className="mt-1 text-xs text-muted">
                 {companyProfile.targetCountries.join(" · ")}
               </p>
             </div>
@@ -155,7 +155,7 @@ export default function SettingsPage() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="rounded-lg bg-[#17365D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#102642]"
+              className="rounded-lg bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
             >
               Save company settings
             </button>
@@ -166,8 +166,8 @@ export default function SettingsPage() {
         <div className="grid gap-6 md:grid-cols-2">
           <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-              <Bell className="h-4 w-4 text-[#17365D]" />
-              <h2 className="text-base font-bold text-[#17365D]">Notification preferences</h2>
+              <Bell className="h-4 w-4 text-navy" />
+              <h2 className="text-base font-bold text-navy">Notification preferences</h2>
             </div>
             <div className="mt-4 space-y-3 text-xs">
               <label className="flex items-center justify-between">
@@ -191,25 +191,25 @@ export default function SettingsPage() {
 
           <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-              <Users className="h-4 w-4 text-[#17365D]" />
-              <h2 className="text-base font-bold text-[#17365D]">Team members</h2>
+              <Users className="h-4 w-4 text-navy" />
+              <h2 className="text-base font-bold text-navy">Team members</h2>
             </div>
             <div className="mt-4 space-y-2.5 text-xs">
-              <div className="flex items-center justify-between rounded-lg bg-[#F5F7FA] p-2.5">
+              <div className="flex items-center justify-between rounded-lg bg-bg p-2.5">
                 <div>
-                  <p className="font-semibold text-[#1F2937]">{companyProfile.contactName}</p>
-                  <p className="text-[#667085]">{companyProfile.email}</p>
+                  <p className="font-semibold text-text">{companyProfile.contactName}</p>
+                  <p className="text-muted">{companyProfile.email}</p>
                 </div>
-                <span className="rounded bg-[#D9EAF7] px-2 py-0.5 text-[11px] font-semibold text-[#17365D]">
+                <span className="rounded bg-light-blue px-2 py-0.5 text-[11px] font-semibold text-navy">
                   Admin
                 </span>
               </div>
-              <div className="flex items-center justify-between rounded-lg bg-[#F5F7FA] p-2.5">
+              <div className="flex items-center justify-between rounded-lg bg-bg p-2.5">
                 <div>
-                  <p className="font-semibold text-[#1F2937]">Sana Tariq</p>
-                  <p className="text-[#667085]">Compliance & Merchandising Lead</p>
+                  <p className="font-semibold text-text">Sana Tariq</p>
+                  <p className="text-muted">Compliance & Merchandising Lead</p>
                 </div>
-                <span className="rounded bg-slate-200 px-2 py-0.5 text-[11px] font-semibold text-[#667085]">
+                <span className="rounded bg-slate-200 px-2 py-0.5 text-[11px] font-semibold text-muted">
                   Analyst
                 </span>
               </div>
@@ -221,48 +221,45 @@ export default function SettingsPage() {
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
-              <Lock className="h-4 w-4 text-[#198754]" />
-              <h2 className="text-base font-bold text-[#17365D]">
+              <Lock className="h-4 w-4 text-green" />
+              <h2 className="text-base font-bold text-navy">
                 Data uploads (Private Business Data)
               </h2>
             </div>
             <button
               type="button"
               onClick={handleSimulateUpload}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F5F7FA] px-3 py-1.5 text-xs font-semibold text-[#17365D] hover:bg-[#D9EAF7]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-bg px-3 py-1.5 text-xs font-semibold text-navy hover:bg-light-blue"
             >
               <Upload className="h-3.5 w-3.5" />
-              <span>Upload private document</span>
+              <span>Add sample document</span>
             </button>
           </div>
 
-          <div className="rounded-lg border border-[#A7F3D0] bg-[#ECFDF5]/70 p-3 text-xs text-[#198754]">
-            <strong>Permission notice:</strong> Uploaded catalogs, FOB pricing sheets, and audit
-            PDFs stay strictly inside <strong>{companyProfile.companyName}</strong>’s private
-            workspace. They are never displayed publicly or used to train shared models across
-            other exporters.
+          <div className="rounded-lg border border-[#A7F3D0] bg-[#ECFDF5]/70 p-3 text-xs text-green">
+            <strong>Demo storage:</strong> This action adds a sample document entry in this browser. Keep real business documents out of the demo.
           </div>
 
           <div className="space-y-2">
             {uploadedFiles.length === 0 ? (
-              <p className="text-xs text-[#667085]">No private files currently stored.</p>
+              <p className="text-xs text-muted">No private files currently stored.</p>
             ) : (
               uploadedFiles.map((file) => (
                 <div
                   key={file.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-[#F5F7FA] p-3 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-bg p-3 text-xs"
                 >
                   <div>
-                    <p className="font-semibold text-[#17365D]">{file.fileName}</p>
-                    <p className="text-[11px] text-[#667085]">
+                    <p className="font-semibold text-navy">{file.fileName}</p>
+                    <p className="text-[11px] text-muted">
                       {file.category} · {file.sizeLabel} · Uploaded {file.uploadedAt} ·{" "}
-                      <span className="text-[#198754]">{file.scopeNote}</span>
+                      <span className="text-green">{file.scopeNote}</span>
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => deleteUploadedFile(file.id)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#B42318] hover:bg-red-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-white px-2.5 py-1 text-xs font-semibold text-red hover:bg-red-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     <span>Delete file</span>
@@ -278,17 +275,17 @@ export default function SettingsPage() {
           {/* Privacy & Deletion */}
           <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
             <div className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-[#17365D]" />
-              <h2 className="text-sm font-bold text-[#17365D]">Privacy & data deletion</h2>
+              <Shield className="h-4 w-4 text-navy" />
+              <h2 className="text-sm font-bold text-navy">Privacy & data deletion</h2>
             </div>
-            <p className="text-xs text-[#667085]">
+            <p className="text-xs text-muted">
               Export your saved workspace data or permanently purge uploaded files and notes.
             </p>
             <div className="flex flex-col gap-2 pt-1">
               <button
                 type="button"
                 onClick={exportAllWorkspaceData}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-[#17365D] hover:bg-slate-50"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-navy hover:bg-slate-50"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Export workspace data (JSON)</span>
@@ -296,7 +293,7 @@ export default function SettingsPage() {
               <button
                 type="button"
                 onClick={() => setConfirmDeleteOpen(true)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-[#B42318] hover:bg-red-50"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red hover:bg-red-50"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Delete private workspace data</span>
@@ -307,10 +304,10 @@ export default function SettingsPage() {
           {/* Language Preference */}
           <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
             <div className="flex items-center gap-2">
-              <Languages className="h-4 w-4 text-[#17365D]" />
-              <h2 className="text-sm font-bold text-[#17365D]">Language preference</h2>
+              <Languages className="h-4 w-4 text-navy" />
+              <h2 className="text-sm font-bold text-navy">Language preference</h2>
             </div>
-            <p className="text-xs text-[#667085]">
+            <p className="text-xs text-muted">
               English is primary; Urdu, Roman Urdu, and Arabic dictionary hooks are ready.
             </p>
             <select
@@ -329,14 +326,14 @@ export default function SettingsPage() {
           {/* Subscription */}
           <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
             <div className="flex items-center gap-2">
-              <CreditCard className="h-4 w-4 text-[#17365D]" />
-              <h2 className="text-sm font-bold text-[#17365D]">Subscription</h2>
+              <CreditCard className="h-4 w-4 text-navy" />
+              <h2 className="text-sm font-bold text-navy">Subscription</h2>
             </div>
-            <div className="rounded-lg bg-[#F5F7FA] p-3 text-xs">
-              <p className="font-bold text-[#17365D]">Exporter Intelligence Pro</p>
-              <p className="mt-0.5 text-[#667085]">PKR 45,000 / month · Active until Dec 2026</p>
+            <div className="rounded-lg bg-bg p-3 text-xs">
+              <p className="font-bold text-navy">Exporter Intelligence Pro</p>
+              <p className="mt-0.5 text-muted">PKR 45,000 / month · Active until Dec 2026</p>
             </div>
-            <p className="text-[11px] text-[#667085]">
+            <p className="text-[11px] text-muted">
               Includes multi-country HS benchmarks, buyer verification logs, and PDF reports.
             </p>
           </section>
@@ -346,10 +343,10 @@ export default function SettingsPage() {
         {confirmDeleteOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
             <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-              <h3 className="text-base font-bold text-[#B42318]">
+              <h3 className="text-base font-bold text-red">
                 Delete private workspace data?
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#667085]">
+              <p className="mt-2 text-xs leading-relaxed text-muted">
                 This will remove all uploaded company files, saved markets, and private buyer notes
                 from your browser workspace. Public trade datasets remain unaffected.
               </p>
@@ -357,7 +354,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmDeleteOpen(false)}
-                  className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-[#667085]"
+                  className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-muted"
                 >
                   Cancel
                 </button>
@@ -367,7 +364,7 @@ export default function SettingsPage() {
                     clearPrivateData();
                     setConfirmDeleteOpen(false);
                   }}
-                  className="rounded-lg bg-[#B42318] px-4 py-2 text-xs font-semibold text-white hover:bg-red-800"
+                  className="rounded-lg bg-red px-4 py-2 text-xs font-semibold text-white hover:bg-red-800"
                 >
                   Confirm delete
                 </button>

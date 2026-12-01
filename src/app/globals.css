@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #17365D;
-  --color-navy-dark: #102642;
-  --color-blue: #2F75B5;
-  --color-light-blue: #D9EAF7;
+  --color-navy: #183C37;
+  --color-navy-dark: #102D2A;
+  --color-blue: #087563;
+  --color-light-blue: #DEF1E9;
   --color-green: #198754;
   --color-amber: #C69214;
   --color-red: #B42318;
-  --color-bg: #F5F7FA;
-  --color-text: #1F2937;
-  --color-muted: #667085;
+  --color-bg: #F2F6F3;
+  --color-text: #172F2B;
+  --color-muted: #4D625D;
 }
 
 :root {
-  --bg-canvas: #F5F7FA;
+  --bg-canvas: #F2F6F3;
   --bg-surface: #FFFFFF;
   --border-subtle: #E2E8F0;
-  --text-primary: #1F2937;
-  --text-muted: #667085;
-  --brand-navy: #17365D;
-  --brand-blue: #2F75B5;
+  --text-primary: #172F2B;
+  --text-muted: #4D625D;
+  --brand-navy: #183C37;
+  --brand-blue: #087563;
 }
 
 html,
@@ -67,4 +67,146 @@ body {
   body {
     background: #FFFFFF;
   }
+}
+
+::selection { background: #b8ded0; color: #102d2a; }
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #087563;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.5rem;
+  left: 0.5rem;
+  transform: translateY(-180%);
+  border-radius: 0.5rem;
+  background: white;
+  color: #102d2a;
+  padding: 0.75rem 1rem;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.035em;
+}
+
+.brand-icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.625rem;
+  background: #183c37;
+  color: #e4f8ed;
+}
+
+.landing { background: #f9faf6; }
+.landing-width { width: min(100% - clamp(2rem, 9vw, 8rem), 76rem); margin-inline: auto; }
+.landing-header { border-bottom: 1px solid #dce6df; background: #f9faf6; color: #17332e; }
+.landing-header nav a:hover { color: #087563; }
+
+.landing-hero {
+  color: #f9faf6;
+  background: #102d2a;
+  background-image: linear-gradient(90deg, rgb(10 35 32 / 93%), rgb(10 35 32 / 65%) 45%, rgb(10 35 32 / 12%)), url('/port-hero.webp');
+  background-size: cover;
+  background-position: center 55%;
+}
+
+.landing-hero-inner {
+  display: grid;
+  min-height: clamp(30rem, 64vh, 43rem);
+  align-content: center;
+  justify-items: start;
+  gap: 1.5rem;
+  padding-block: clamp(4rem, 11vh, 8rem);
+}
+
+.landing-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(2.9rem, 7.1vw, 6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.landing-hero p { max-width: 34rem; color: #e0ebe6; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.65; }
+.landing-hero a:focus-visible { outline-color: #d5f1e2; }
+
+.landing-button {
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 0.625rem;
+  background: #183c37;
+  color: white;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 180ms ease;
+}
+.landing-button:hover { background: #087563; }
+.landing-button-light { display: inline-flex; background: #e5f4e7; color: #102d2a; }
+.landing-button-light:hover { background: #ccebd9; }
+
+.landing-example {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.landing h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.landing-market-table { width: 100%; font-size: clamp(0.75rem, 1.6vw, 0.9375rem); }
+.landing-market-table :is(th, td) { border-top: 1px solid #dce6df; padding-block: 0.875rem; text-align: right; }
+.landing-market-table th:first-child { text-align: left; }
+.landing-market-table thead th { color: #4d625d; font-weight: 600; }
+
+.landing-workflow { background: #eaf1eb; padding-block: clamp(3rem, 7vw, 6rem); }
+.landing-workflow-link { border-top: 1px solid #a9c0b4; padding-top: 1.25rem; }
+.landing-workflow-link > svg { color: #087563; }
+.landing-workflow-link h3 { margin: 0.8rem 0 0.35rem; display: flex; align-items: center; gap: 0.5rem; }
+.landing-workflow-link h3 svg { transition: transform 160ms ease; }
+.landing-workflow-link:hover h3 svg { transform: translateX(4px); }
+.landing-workflow-link p { color: #4d625d; line-height: 1.55; }
+
+.workspace-main h1 { font-size: clamp(1.5rem, 2.65vw, 2.2rem); line-height: 1.15; }
+.workspace-main a:focus-visible,
+.workspace-main button:focus-visible { outline: 2px solid #087563; outline-offset: 2px; }
+.workspace-nav a[aria-current="page"] { background: #dff0e7; color: #183c37; font-weight: 700; }
+
+@media (min-width: 800px) {
+  .landing-example { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+}
+@media (max-width: 639px) {
+  .landing-hero { background-image: linear-gradient(90deg, rgb(10 35 32 / 93%), rgb(10 35 32 / 64%)), url('/port-hero.webp'); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-hero-inner { animation: hero-enter 480ms cubic-bezier(0.18, 0.8, 0.24, 1) both; }
+  @keyframes hero-enter {
+    from { opacity: 0.65; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-button, .landing-workflow-link h3 svg, .workspace-sidebar, .workspace-wrapper { transition: none; }
 }

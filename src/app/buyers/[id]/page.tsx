@@ -71,7 +71,7 @@ export default function BuyerDetailPage() {
         <div>
           <Link
             href="/buyers"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2F75B5] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Buyer Discovery</span>
@@ -93,14 +93,14 @@ export default function BuyerDetailPage() {
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="text-2xl">{buyer.flag}</span>
-                <h1 className="text-2xl font-bold text-[#17365D]">{buyer.companyName}</h1>
+
+                <h1 className="text-2xl font-bold text-navy">{buyer.companyName}</h1>
                 <IllustrativeTag label="Illustrative example" />
                 <ConfidenceBadge level={buyer.confidence} />
                 <FreshnessBadge status={buyer.evidenceFreshness} />
               </div>
 
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#667085]">
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
                 <span>
                   {buyer.city}, {buyer.country}
                 </span>
@@ -113,7 +113,7 @@ export default function BuyerDetailPage() {
                   href={buyer.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#2F75B5] hover:underline"
+                  className="inline-flex items-center gap-1 font-medium text-blue hover:underline"
                 >
                   <Globe className="h-3.5 w-3.5" />
                   <span>{buyer.website.replace("https://", "")}</span>
@@ -125,7 +125,7 @@ export default function BuyerDetailPage() {
                 {buyer.productCategories.map((cat) => (
                   <span
                     key={cat}
-                    className="rounded-md border border-slate-200 bg-[#F5F7FA] px-2.5 py-1 text-xs font-medium text-[#1F2937]"
+                    className="rounded-md border border-slate-200 bg-bg px-2.5 py-1 text-xs font-medium text-text"
                   >
                     {cat}
                   </span>
@@ -140,8 +140,8 @@ export default function BuyerDetailPage() {
                 onClick={() => toggleSaveBuyer(buyer.id)}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold ${
                   buyer.status === "Saved"
-                    ? "border-[#198754] bg-[#ECFDF5] text-[#198754]"
-                    : "border-slate-200 bg-white text-[#17365D] hover:bg-slate-50"
+                    ? "border-green bg-[#ECFDF5] text-green"
+                    : "border-slate-200 bg-white text-navy hover:bg-slate-50"
                 }`}
               >
                 {buyer.status === "Saved" ? (
@@ -157,8 +157,8 @@ export default function BuyerDetailPage() {
                 onClick={() => toggleOutreachList(buyer.id)}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold ${
                   buyer.inOutreachList
-                    ? "border-[#2F75B5] bg-[#D9EAF7] text-[#17365D]"
-                    : "border-slate-200 bg-white text-[#17365D] hover:bg-slate-50"
+                    ? "border-blue bg-light-blue text-navy"
+                    : "border-slate-200 bg-white text-navy hover:bg-slate-50"
                 }`}
               >
                 <ListPlus className="h-3.5 w-3.5" />
@@ -168,7 +168,7 @@ export default function BuyerDetailPage() {
               <button
                 type="button"
                 onClick={handleExportProfile}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#17365D] hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-50"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Export profile</span>
@@ -177,7 +177,7 @@ export default function BuyerDetailPage() {
               <button
                 type="button"
                 onClick={() => markBuyerContacted(buyer.id)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#17365D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#102642]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 <span>{buyer.status === "Contacted" ? "Contacted" : "Mark contacted"}</span>
@@ -187,31 +187,31 @@ export default function BuyerDetailPage() {
 
           {/* Scores Bar */}
           <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-4">
-            <div className="rounded-lg bg-[#F5F7FA] p-3.5">
-              <span className="text-[11px] font-medium text-[#667085]">Relevance score</span>
-              <p className="font-mono-tabular mt-1 text-xl font-bold text-[#17365D]">
+            <div className="rounded-lg bg-bg p-3.5">
+              <span className="text-[11px] font-medium text-muted">Relevance score</span>
+              <p className="font-mono-tabular mt-1 text-xl font-bold text-navy">
                 {buyer.relevanceScore}/100{" "}
-                <span className="text-xs font-semibold text-[#198754]">
+                <span className="text-xs font-semibold text-green">
                   ({buyer.productRelevance})
                 </span>
               </p>
             </div>
-            <div className="rounded-lg bg-[#F5F7FA] p-3.5">
-              <span className="text-[11px] font-medium text-[#667085]">Confidence score</span>
-              <p className="font-mono-tabular mt-1 text-xl font-bold text-[#17365D]">
+            <div className="rounded-lg bg-bg p-3.5">
+              <span className="text-[11px] font-medium text-muted">Confidence score</span>
+              <p className="font-mono-tabular mt-1 text-xl font-bold text-navy">
                 {buyer.confidenceScore}/100{" "}
-                <span className="text-xs font-semibold text-[#667085]">({buyer.confidence})</span>
+                <span className="text-xs font-semibold text-muted">({buyer.confidence})</span>
               </p>
             </div>
-            <div className="rounded-lg bg-[#F5F7FA] p-3.5">
-              <span className="text-[11px] font-medium text-[#667085]">Last verified</span>
-              <p className="font-mono-tabular mt-1 text-base font-bold text-[#1F2937]">
+            <div className="rounded-lg bg-bg p-3.5">
+              <span className="text-[11px] font-medium text-muted">Last verified</span>
+              <p className="font-mono-tabular mt-1 text-base font-bold text-text">
                 {buyer.lastVerified}
               </p>
             </div>
-            <div className="rounded-lg bg-[#F5F7FA] p-3.5">
-              <span className="text-[11px] font-medium text-[#667085]">Current status</span>
-              <p className="mt-1 text-base font-bold text-[#2F75B5]">{buyer.status}</p>
+            <div className="rounded-lg bg-bg p-3.5">
+              <span className="text-[11px] font-medium text-muted">Current status</span>
+              <p className="mt-1 text-base font-bold text-blue">{buyer.status}</p>
             </div>
           </div>
         </section>
@@ -221,13 +221,13 @@ export default function BuyerDetailPage() {
           <div className="space-y-6 lg:col-span-7">
             {/* Why relevant */}
             <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h2 className="text-base font-semibold text-[#17365D]">
+              <h2 className="text-base font-semibold text-navy">
                 Why this company may be relevant
               </h2>
-              <ul className="mt-3 space-y-2 text-sm text-[#1F2937]">
+              <ul className="mt-3 space-y-2 text-sm text-text">
                 {buyer.whyRelevant.map((reason) => (
                   <li key={reason} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#198754]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green" />
                     <span>{reason}</span>
                   </li>
                 ))}
@@ -236,12 +236,12 @@ export default function BuyerDetailPage() {
 
             {/* Questions to verify */}
             <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h2 className="text-base font-semibold text-[#17365D]">
+              <h2 className="text-base font-semibold text-navy">
                 Questions to verify before contacting
               </h2>
-              <ul className="mt-3 space-y-2 text-sm text-[#1F2937]">
+              <ul className="mt-3 space-y-2 text-sm text-text">
                 {buyer.questionsToVerify.map((q) => (
-                  <li key={q} className="rounded-lg border border-slate-100 bg-[#F5F7FA] p-3 text-xs">
+                  <li key={q} className="rounded-lg border border-slate-100 bg-bg p-3 text-xs">
                     {q}
                   </li>
                 ))}
@@ -249,12 +249,12 @@ export default function BuyerDetailPage() {
             </section>
 
             {/* Suggested Outreach Angle */}
-            <section className="rounded-xl border border-[#B6D4EC] bg-white p-5 shadow-xs">
-              <h2 className="text-base font-semibold text-[#17365D]">Suggested outreach angle</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#1F2937]">
+            <section className="rounded-xl border border-[#B8DED0] bg-white p-5 shadow-xs">
+              <h2 className="text-base font-semibold text-navy">Suggested outreach angle</h2>
+              <p className="mt-2 text-sm leading-relaxed text-text">
                 {buyer.suggestedOutreachAngle}
               </p>
-              <p className="mt-3 text-xs text-[#667085]">
+              <p className="mt-3 text-xs text-muted">
                 <strong>Data limitations:</strong> {buyer.dataLimitations}
               </p>
             </section>
@@ -265,28 +265,28 @@ export default function BuyerDetailPage() {
             {/* Evidence Sources */}
             <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#198754]" />
-                <h2 className="text-base font-semibold text-[#17365D]">Evidence sources</h2>
+                <ShieldCheck className="h-4 w-4 text-green" />
+                <h2 className="text-base font-semibold text-navy">Evidence sources</h2>
               </div>
               <div className="mt-3 space-y-2.5">
                 {buyer.sources.map((src) => (
                   <div
                     key={src.name}
-                    className="flex items-center justify-between rounded-lg border border-slate-100 bg-[#F5F7FA] p-3 text-xs"
+                    className="flex items-center justify-between rounded-lg border border-slate-100 bg-bg p-3 text-xs"
                   >
                     <div>
                       <a
                         href={src.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-[#2F75B5] hover:underline"
+                        className="inline-flex items-center gap-1 font-semibold text-blue hover:underline"
                       >
                         <span>{src.name}</span>
                         <ExternalLink className="h-3 w-3" />
                       </a>
-                      <p className="mt-0.5 text-[11px] text-[#667085]">{src.type}</p>
+                      <p className="mt-0.5 text-[11px] text-muted">{src.type}</p>
                     </div>
-                    <span className="font-mono-tabular text-[11px] text-[#667085]">
+                    <span className="font-mono-tabular text-[11px] text-muted">
                       {src.collectedDate}
                     </span>
                   </div>
@@ -297,10 +297,10 @@ export default function BuyerDetailPage() {
             {/* Internal Notes */}
             <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
               <div className="flex items-center gap-2">
-                <MessageSquare className="h-4 w-4 text-[#2F75B5]" />
-                <h2 className="text-base font-semibold text-[#17365D]">Workspace notes</h2>
+                <MessageSquare className="h-4 w-4 text-blue" />
+                <h2 className="text-base font-semibold text-navy">Workspace notes</h2>
               </div>
-              <p className="mt-1 text-[11px] text-[#667085]">
+              <p className="mt-1 text-[11px] text-muted">
                 Private to your company workspace — never visible externally.
               </p>
 
@@ -317,11 +317,11 @@ export default function BuyerDetailPage() {
                   value={noteInput}
                   onChange={(e) => setNoteInput(e.target.value)}
                   placeholder="Add an internal verification note or sample follow-up..."
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-xs focus:border-[#2F75B5] focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 p-2.5 text-xs focus:border-blue focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#17365D] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#102642]"
+                  className="rounded-lg bg-navy px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-navy-dark"
                 >
                   Save note
                 </button>
@@ -329,15 +329,15 @@ export default function BuyerDetailPage() {
 
               <div className="mt-4 space-y-2.5">
                 {buyer.notes.length === 0 ? (
-                  <p className="text-xs text-[#667085]">No notes recorded yet.</p>
+                  <p className="text-xs text-muted">No notes recorded yet.</p>
                 ) : (
                   buyer.notes.map((n) => (
-                    <div key={n.id} className="rounded-lg border border-slate-100 bg-[#F5F7FA] p-3 text-xs">
-                      <div className="flex justify-between text-[11px] text-[#667085]">
-                        <span className="font-semibold text-[#17365D]">{n.author}</span>
+                    <div key={n.id} className="rounded-lg border border-slate-100 bg-bg p-3 text-xs">
+                      <div className="flex justify-between text-[11px] text-muted">
+                        <span className="font-semibold text-navy">{n.author}</span>
                         <span>{n.createdAt}</span>
                       </div>
-                      <p className="mt-1 text-[#1F2937]">{n.text}</p>
+                      <p className="mt-1 text-text">{n.text}</p>
                     </div>
                   ))
                 )}
@@ -347,16 +347,16 @@ export default function BuyerDetailPage() {
             {/* Contact Status Timeline */}
             <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
               <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-[#667085]" />
-                <h2 className="text-base font-semibold text-[#17365D]">Contact status timeline</h2>
+                <Clock className="h-4 w-4 text-muted" />
+                <h2 className="text-base font-semibold text-navy">Contact status timeline</h2>
               </div>
               <ol className="mt-4 space-y-3 border-l-2 border-slate-200 pl-4">
                 {buyer.timeline.map((event) => (
                   <li key={event.id} className="relative text-xs">
-                    <span className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full bg-[#2F75B5]" />
-                    <p className="font-mono-tabular text-[11px] text-[#667085]">{event.date}</p>
-                    <p className="font-semibold text-[#1F2937]">{event.status}</p>
-                    <p className="text-[#667085]">{event.detail}</p>
+                    <span className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full bg-blue" />
+                    <p className="font-mono-tabular text-[11px] text-muted">{event.date}</p>
+                    <p className="font-semibold text-text">{event.status}</p>
+                    <p className="text-muted">{event.detail}</p>
                   </li>
                 ))}
               </ol>

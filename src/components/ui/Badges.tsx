@@ -20,9 +20,9 @@ export function ConfidenceBadge({
   const [open, setOpen] = useState(false);
 
   const styles: Record<ConfidenceLevel, string> = {
-    High: "bg-[#ECFDF5] text-[#198754] border-[#A7F3D0]",
+    High: "bg-[#ECFDF5] text-green border-[#A7F3D0]",
     Medium: "bg-[#FEF9E7] text-[#9A6F09] border-[#FDE68A]",
-    Low: "bg-[#FEF2F2] text-[#B42318] border-[#FECACA]",
+    Low: "bg-[#FEF2F2] text-red border-[#FECACA]",
   };
 
   return (
@@ -36,7 +36,7 @@ export function ConfidenceBadge({
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         aria-label={CONFIDENCE_COPY[level]}
-        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#2F75B5] ${styles[level]}`}
+        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue ${styles[level]}`}
       >
         {level === "High" && <ShieldCheck className="h-3.5 w-3.5" />}
         {level === "Medium" && <Info className="h-3.5 w-3.5" />}
@@ -46,7 +46,7 @@ export function ConfidenceBadge({
       {open && (
         <span
           role="tooltip"
-          className="absolute bottom-full left-1/2 z-50 mb-2 w-60 -translate-x-1/2 rounded-lg border border-slate-200 bg-[#17365D] px-3 py-2 text-left text-xs font-normal text-white shadow-lg"
+          className="absolute bottom-full left-1/2 z-50 mb-2 w-60 -translate-x-1/2 rounded-lg border border-slate-200 bg-navy px-3 py-2 text-left text-xs font-normal text-white shadow-lg"
         >
           {CONFIDENCE_COPY[level]}
         </span>
@@ -57,9 +57,9 @@ export function ConfidenceBadge({
 
 export function AccessBadge({ level }: { level: AccessLevel }) {
   const styles: Record<AccessLevel, string> = {
-    Good: "bg-[#ECFDF5] text-[#198754] border-[#A7F3D0]",
+    Good: "bg-[#ECFDF5] text-green border-[#A7F3D0]",
     Moderate: "bg-[#FEF9E7] text-[#9A6F09] border-[#FDE68A]",
-    Restricted: "bg-[#FEF2F2] text-[#B42318] border-[#FECACA]",
+    Restricted: "bg-[#FEF2F2] text-red border-[#FECACA]",
   };
 
   return (
@@ -71,7 +71,7 @@ export function AccessBadge({ level }: { level: AccessLevel }) {
 
 export function FitBadge({ level }: { level: FitLevel }) {
   const styles: Record<FitLevel, string> = {
-    Strong: "bg-[#D9EAF7] text-[#17365D] border-[#B6D4EC]",
+    Strong: "bg-light-blue text-navy border-[#B8DED0]",
     Medium: "bg-slate-100 text-slate-700 border-slate-200",
     Developing: "bg-[#FEF9E7] text-[#9A6F09] border-[#FDE68A]",
   };
@@ -85,9 +85,9 @@ export function FitBadge({ level }: { level: FitLevel }) {
 
 export function FreshnessBadge({ status }: { status: FreshnessStatus }) {
   const styles: Record<FreshnessStatus, string> = {
-    Fresh: "bg-[#ECFDF5] text-[#198754] border-[#A7F3D0]",
+    Fresh: "bg-[#ECFDF5] text-green border-[#A7F3D0]",
     Aging: "bg-[#FEF9E7] text-[#9A6F09] border-[#FDE68A]",
-    Expired: "bg-[#FEF2F2] text-[#B42318] border-[#FECACA]",
+    Expired: "bg-[#FEF2F2] text-red border-[#FECACA]",
   };
 
   return (
@@ -100,7 +100,7 @@ export function FreshnessBadge({ status }: { status: FreshnessStatus }) {
 
 export function IllustrativeTag({ label = "Illustrative data" }: { label?: string }) {
   return (
-    <span className="inline-flex items-center rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-[#667085]">
+    <span className="inline-flex items-center rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-muted">
       {label}
     </span>
   );
@@ -138,16 +138,16 @@ export function TradeTermTooltip({ term }: { term: keyof typeof TRADE_GLOSSARY |
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         aria-label={`Explain ${term}`}
-        className="text-[#667085] hover:text-[#17365D] focus:outline-none focus:ring-1 focus:ring-[#2F75B5] rounded"
+        className="text-muted hover:text-navy focus:outline-none focus:ring-1 focus:ring-blue rounded"
       >
         <HelpCircle className="h-3.5 w-3.5" />
       </button>
       {open && (
         <span
           role="tooltip"
-          className="absolute bottom-full left-1/2 z-50 mb-2 w-64 -translate-x-1/2 rounded-lg border border-slate-200 bg-[#17365D] p-2.5 text-left text-xs font-normal leading-relaxed text-white shadow-lg"
+          className="absolute bottom-full left-1/2 z-50 mb-2 w-64 -translate-x-1/2 rounded-lg border border-slate-200 bg-navy p-2.5 text-left text-xs font-normal leading-relaxed text-white shadow-lg"
         >
-          <span className="block font-semibold text-[#D9EAF7]">{term}</span>
+          <span className="block font-semibold text-light-blue">{term}</span>
           {definition}
         </span>
       )}

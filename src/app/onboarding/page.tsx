@@ -103,20 +103,20 @@ export default function OnboardingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-bg px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         {/* Header */}
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#17365D] text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-white">
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <span className="block text-sm font-bold text-[#17365D]">Pakistan Export Copilot</span>
-              <span className="block text-[11px] text-[#667085]">Workspace Setup</span>
+              <span className="block text-sm font-bold text-navy">PakTrader</span>
+              <span className="block text-[11px] text-muted">Workspace Setup</span>
             </div>
           </Link>
-          <Link href="/dashboard" className="text-xs font-medium text-[#667085] hover:text-[#17365D]">
+          <Link href="/dashboard" className="text-xs font-medium text-muted hover:text-navy">
             Skip to dashboard
           </Link>
         </div>
@@ -134,7 +134,7 @@ export default function OnboardingPage() {
                 onClick={() => setStep(s.num)}
                 className={`flex items-center gap-2.5 rounded-xl border p-3 text-left transition-colors ${
                   current
-                    ? "border-[#2F75B5] bg-white shadow-xs"
+                    ? "border-blue bg-white shadow-xs"
                     : done
                     ? "border-[#A7F3D0] bg-[#ECFDF5]/60"
                     : "border-slate-200 bg-white/60"
@@ -143,17 +143,17 @@ export default function OnboardingPage() {
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                     done
-                      ? "bg-[#198754] text-white"
+                      ? "bg-green text-white"
                       : current
-                      ? "bg-[#17365D] text-white"
-                      : "bg-slate-200 text-[#667085]"
+                      ? "bg-navy text-white"
+                      : "bg-slate-200 text-muted"
                   }`}
                 >
                   {done ? <Check className="h-3.5 w-3.5" /> : s.num}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] text-[#667085]">Step {s.num}</p>
-                  <p className="truncate text-xs font-semibold text-[#17365D]">{s.title}</p>
+                  <p className="text-[11px] text-muted">Step {s.num}</p>
+                  <p className="truncate text-xs font-semibold text-navy">{s.title}</p>
                 </div>
                 <Icon className="hidden" />
               </button>
@@ -166,27 +166,27 @@ export default function OnboardingPage() {
           {step === 1 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-[#17365D]">Step 1: Business information</h1>
-                <p className="mt-1 text-sm text-[#667085]">
+                <h1 className="text-xl font-bold text-navy">Step 1: Business information</h1>
+                <p className="mt-1 text-sm text-muted">
                   Tell Copilot about your Pakistani manufacturing or exporting company.
                 </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#1F2937]">Company name</label>
+                  <label className="block text-xs font-semibold text-text">Company name</label>
                   <input
                     type="text"
                     value={form.companyName}
                     onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1F2937]">Industry</label>
+                  <label className="block text-xs font-semibold text-text">Industry</label>
                   <select
                     value={form.industry}
                     onChange={(e) => setForm({ ...form, industry: e.target.value })}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue focus:outline-none"
                   >
                     <option>Textiles & Home Linen Manufacturing</option>
                     <option>Apparel & Knitwear</option>
@@ -197,11 +197,11 @@ export default function OnboardingPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1F2937]">City in Pakistan</label>
+                  <label className="block text-xs font-semibold text-text">City in Pakistan</label>
                   <select
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue focus:outline-none"
                   >
                     <option>Faisalabad</option>
                     <option>Karachi</option>
@@ -212,21 +212,21 @@ export default function OnboardingPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1F2937]">Website</label>
+                  <label className="block text-xs font-semibold text-text">Website</label>
                   <input
                     type="url"
                     value={form.website}
                     onChange={(e) => setForm({ ...form, website: e.target.value })}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue focus:outline-none"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937]">Export experience</label>
+                <label className="block text-xs font-semibold text-text">Export experience</label>
                 <select
                   value={form.exportExperience}
                   onChange={(e) => setForm({ ...form, exportExperience: e.target.value })}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue focus:outline-none"
                 >
                   <option>New to direct exporting</option>
                   <option>1–4 years exporting regionally</option>
@@ -240,14 +240,14 @@ export default function OnboardingPage() {
           {step === 2 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-[#17365D]">Step 2: Product information</h1>
-                <p className="mt-1 text-sm text-[#667085]">
+                <h1 className="text-xl font-bold text-navy">Step 2: Product information</h1>
+                <p className="mt-1 text-sm text-muted">
                   Specify your primary product and HS code so we match real import volumes and unit values.
                 </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#1F2937]">Product name</label>
+                  <label className="block text-xs font-semibold text-text">Product name</label>
                   <select
                     value={form.primaryProduct}
                     onChange={(e) => {
@@ -260,7 +260,7 @@ export default function OnboardingPage() {
                           : "6302.91";
                       setForm({ ...form, primaryProduct: val, hsCode: hs });
                     }}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue focus:outline-none"
                   >
                     <option value="Cotton Towels">Cotton Towels</option>
                     <option value="Bed Linen">Bed Linen</option>
@@ -268,66 +268,66 @@ export default function OnboardingPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1F2937]">HS code</label>
+                  <label className="block text-xs font-semibold text-text">HS code</label>
                   <input
                     type="text"
                     value={form.hsCode}
                     onChange={(e) => setForm({ ...form, hsCode: e.target.value })}
-                    className="font-mono-tabular mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                    className="font-mono-tabular mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1F2937]">Product category</label>
+                  <label className="block text-xs font-semibold text-text">Product category</label>
                   <input
                     type="text"
                     value={form.productCategory}
                     onChange={(e) => setForm({ ...form, productCategory: e.target.value })}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1F2937]">
+                  <label className="block text-xs font-semibold text-text">
                     Current export countries
                   </label>
                   <input
                     type="text"
                     value={form.currentExportCountriesText}
                     onChange={(e) => setForm({ ...form, currentExportCountriesText: e.target.value })}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1F2937]">
+                  <label className="block text-xs font-semibold text-text">
                     Average product price (USD / PKR ref)
                   </label>
                   <input
                     type="text"
                     value={form.avgPriceUsd}
                     onChange={(e) => setForm({ ...form, avgPriceUsd: e.target.value })}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1F2937]">
+                  <label className="block text-xs font-semibold text-text">
                     Minimum order quantity (MOQ)
                   </label>
                   <input
                     type="text"
                     value={form.moq}
                     onChange={(e) => setForm({ ...form, moq: e.target.value })}
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue focus:outline-none"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937]">
+                <label className="block text-xs font-semibold text-text">
                   Production capacity
                 </label>
                 <input
                   type="text"
                   value={form.productionCapacity}
                   onChange={(e) => setForm({ ...form, productionCapacity: e.target.value })}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-[#2F75B5] focus:outline-none"
+                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-blue focus:outline-none"
                 />
               </div>
             </div>
@@ -336,8 +336,8 @@ export default function OnboardingPage() {
           {step === 3 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-[#17365D]">Step 3: Business objective</h1>
-                <p className="mt-1 text-sm text-[#667085]">
+                <h1 className="text-xl font-bold text-navy">Step 3: Business objective</h1>
+                <p className="mt-1 text-sm text-muted">
                   Select your primary goals for the next 12 months.
                 </p>
               </div>
@@ -351,15 +351,15 @@ export default function OnboardingPage() {
                       onClick={() => toggleArrayItem("objectives", obj)}
                       className={`flex items-center justify-between rounded-xl border p-4 text-left text-sm font-medium transition-colors ${
                         active
-                          ? "border-[#17365D] bg-[#D9EAF7]/50 text-[#17365D]"
-                          : "border-slate-200 bg-white text-[#1F2937] hover:bg-slate-50"
+                          ? "border-navy bg-light-blue/50 text-navy"
+                          : "border-slate-200 bg-white text-text hover:bg-slate-50"
                       }`}
                     >
                       <span>{obj}</span>
                       <span
                         className={`flex h-5 w-5 items-center justify-center rounded border ${
                           active
-                            ? "border-[#17365D] bg-[#17365D] text-white"
+                            ? "border-navy bg-navy text-white"
                             : "border-slate-300 bg-white"
                         }`}
                       >
@@ -375,14 +375,14 @@ export default function OnboardingPage() {
           {step === 4 && (
             <div className="space-y-6">
               <div>
-                <h1 className="text-xl font-bold text-[#17365D]">Step 4: Target markets</h1>
-                <p className="mt-1 text-sm text-[#667085]">
+                <h1 className="text-xl font-bold text-navy">Step 4: Target markets</h1>
+                <p className="mt-1 text-sm text-muted">
                   Choose regions and priority countries to prioritize in Market Opportunity Finder.
                 </p>
               </div>
 
               <div>
-                <p className="text-xs font-semibold text-[#1F2937]">Priority regions</p>
+                <p className="text-xs font-semibold text-text">Priority regions</p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {REGION_OPTIONS.map((reg) => {
                     const active = form.targetRegions.includes(reg);
@@ -393,8 +393,8 @@ export default function OnboardingPage() {
                         onClick={() => toggleArrayItem("targetRegions", reg)}
                         className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                           active
-                            ? "border-[#17365D] bg-[#17365D] text-white"
-                            : "border-slate-200 bg-[#F5F7FA] text-[#1F2937] hover:bg-slate-100"
+                            ? "border-navy bg-navy text-white"
+                            : "border-slate-200 bg-bg text-text hover:bg-slate-100"
                         }`}
                       >
                         {reg}
@@ -405,7 +405,7 @@ export default function OnboardingPage() {
               </div>
 
               <div>
-                <p className="text-xs font-semibold text-[#1F2937]">Specific countries</p>
+                <p className="text-xs font-semibold text-text">Specific countries</p>
                 <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
                   {SPECIFIC_COUNTRIES.map((country) => {
                     const active = form.targetCountries.includes(country);
@@ -416,12 +416,12 @@ export default function OnboardingPage() {
                         onClick={() => toggleArrayItem("targetCountries", country)}
                         className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-xs font-medium transition-colors ${
                           active
-                            ? "border-[#2F75B5] bg-[#D9EAF7]/50 text-[#17365D]"
-                            : "border-slate-200 bg-white text-[#1F2937] hover:bg-slate-50"
+                            ? "border-blue bg-light-blue/50 text-navy"
+                            : "border-slate-200 bg-white text-text hover:bg-slate-50"
                         }`}
                       >
                         <span>{country}</span>
-                        {active && <Check className="h-3.5 w-3.5 text-[#17365D]" />}
+                        {active && <Check className="h-3.5 w-3.5 text-navy" />}
                       </button>
                     );
                   })}
@@ -436,7 +436,7 @@ export default function OnboardingPage() {
               type="button"
               disabled={step === 1}
               onClick={() => setStep((s) => Math.max(1, s - 1))}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-[#17365D] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-navy disabled:opacity-40"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Previous</span>
@@ -446,7 +446,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setStep((s) => Math.min(4, s + 1))}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#17365D] px-5 py-2 text-xs font-semibold text-white hover:bg-[#102642]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-5 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
               >
                 <span>Continue</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -455,7 +455,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={handleFinish}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#198754] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#146c43]"
+                className="inline-flex items-center gap-2 rounded-lg bg-green px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#146c43]"
               >
                 <span>Build my export workspace</span>
                 <ArrowRight className="h-3.5 w-3.5" />
